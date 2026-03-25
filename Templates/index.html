@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>Election Duty Allocation System</title>
+
+<style>
+:root {
+    --primary: #2563eb;
+    --secondary: #16a34a;
+    --bg1: #0f172a;
+    --bg2: #1e293b;
+    --card: rgba(255,255,255,0.95);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, Arial;
+    background: linear-gradient(135deg, var(--bg1), var(--bg2));
+    color: #111;
+}
+
+/* ---------- LAYOUT ---------- */
+.wrapper {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.header {
+    text-align: center;
+    color: white;
+    margin-bottom: 40px;
+}
+
+.header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    opacity: 0.85;
+    font-size: 16px;
+}
+
+/* ---------- CARDS ---------- */
+.card {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 35px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+    animation: fadeUp 0.6s ease;
+}
+
+@keyframes fadeUp {
+    from {opacity:0; transform: translateY(30px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 22px;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card h2 span {
+    font-size: 26px;
+}
+
+/* ---------- FORM ---------- */
+label {
+    font-weight: 600;
+    margin-top: 18px;
+    display: block;
+}
+
+input[type="file"], select {
+    width: 100%;
+    margin-top: 6px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(37,99,235,0.2);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* ---------- BUTTONS ---------- */
+.btn {
+    width: 100%;
+    margin-top: 28px;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+    text-align: center;
+    color: #cbd5e1;
+    font-size: 13px;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🗳️ Election Duty Allocation System</h1>
+        <p>Transparent • Rule-Based • Automated Allocation</p>
+    </div>
+
+    <!-- EMPLOYEE ALLOCATION -->
+    <div class="card">
+        
+        <h2><span>👥</span> Employee Allocation</h2>
+
+        <form method="POST" action="/process" enctype="multipart/form-data">
+ 
+            <label>Allocation Mode</label>
+            <select name="allocation_mode" required>
+                <option value="single">Single Block</option>
+                <option value="all">All Blocks</option>
+            </select>
+
+            <label>ब्लॉक चुनें</label>
+            <select name="block">
+                <option value="">— Select Block —</option>
+                <option value="25">25 – कोटा</option>
+                <option value="28">28 – तखतपुर</option>
+                <option value="29">29 – बिल्हा</option>
+                <option value="32">32 – मस्तूरी</option>
+                <option value="30">30 – बिलासपुर</option>
+            </select>
+        <h3>Block Rule Strictness</h3>
+
+        <label>
+          Residence Block:
+          <select name="res_block_rule">
+            <option value="hard">Hard</option>
+            <option value="soft">Soft</option>
+          </select>
+        </label>
+  
+        <label>
+          Working Block:
+          <select name="work_block_rule">
+            <option value="hard">Hard</option>
+            <option value="soft">Soft</option>
+          </select>
+        </label>
+
+        <label>
+          Voter Block:
+          <select name="voter_block_rule">
+            <option value="hard">Hard</option>
+            <option value="soft">Soft</option>
+          </select>
+        </label>
+
+            <div class="grid">
+                <div>
+                    <label>62 वर्ष से ऊपर शामिल करें?</label>
+                    <select name="include_62_plus">
+                        <option value="no">नहीं</option>
+                        <option value="yes">हाँ</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>दिव्यांग शामिल करें?</label>
+                    <select name="include_divyang">
+                        <option value="no">नहीं</option>
+                        <option value="yes">हाँ</option>
+                    </select>
+                </div>
+            </div>
+
+            <label>Employee File (Excel)</label>
+            <input type="file" name="employee_file" required>
+
+            <label>Requirement File (Excel)</label>
+            <input type="file" name="requirement_file" required>
+
+            <button class="btn btn-primary">
+                🚀 Allocate Employees
+            </button>
+        </form>
+    </div>
+
+    <!-- BOOTH ALLOCATION -->
+    <div class="card">
+        <h2><span>🏫</span> Booth Allocation</h2>
+
+        <form method="POST" action="/booth_allocation" enctype="multipart/form-data">
+
+            <label>Allocated Employees File</label>
+            <input type="file" name="allocated_file" required>
+
+            <button class="btn btn-secondary">
+                🎲 Allocate Booth Numbers
+            </button>
+        </form>
+    </div>
+
+    <div class="footer">
+        © Election Management System • Designed for Official Use
+    </div>
+
+</div>
+
+</body>
+</html>

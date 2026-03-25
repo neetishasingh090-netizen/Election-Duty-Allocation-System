@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>Allocation Result</title>
+
+<style>
+:root {
+    --bg1: #0f172a;
+    --bg2: #1e293b;
+    --primary: #2563eb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, Arial;
+    background: linear-gradient(135deg, var(--bg1), var(--bg2));
+}
+
+/* ---------- CONTAINER ---------- */
+.wrapper {
+    max-width: 500px;
+    margin: 120px auto;
+    padding: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.95);
+    border-radius: 22px;
+    padding: 40px 35px;
+    text-align: center;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.35);
+    animation: fadeScale 0.5s ease;
+}
+
+@keyframes fadeScale {
+    from { opacity: 0; transform: scale(0.95); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- ICON ---------- */
+.icon {
+    font-size: 54px;
+    margin-bottom: 15px;
+}
+
+/* ---------- TEXT ---------- */
+h2 {
+    margin: 10px 0 10px;
+    color: #1e293b;
+}
+
+p {
+    color: #475569;
+    font-size: 14px;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+/* ---------- LINKS ---------- */
+a.download {
+    display: block;
+    margin: 14px 0;
+    padding: 14px;
+    border-radius: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    transition: all 0.25s ease;
+}
+
+a.download:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+a.back {
+    display: inline-block;
+    margin-top: 25px;
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+a.back:hover {
+    text-decoration: underline;
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+    <div class="card">
+
+        <div class="icon">📋</div>
+
+        <h2>Allocation Completed Successfully</h2>
+
+        <p>
+            Employee allocation has been completed based on<br>
+            block, Vidhan Sabha, gender, class hierarchy,<br>
+            age and disability rules.
+        </p>
+
+        <a class="download" href="/download/{{ allocated_file }}">
+            ⬇ Download Allocated Employees
+        </a>
+
+        <a class="download" href="/download/{{ remaining_file }}">
+            ⬇ Download Remaining Employees
+        </a>
+
+        <a class="back" href="/">
+            ⬅ Back to Home
+        </a>
+
+        <div class="footer">
+            Election Duty Allocation System • Official Use Only
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
